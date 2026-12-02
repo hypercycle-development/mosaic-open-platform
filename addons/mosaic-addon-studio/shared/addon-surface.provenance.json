@@ -1,0 +1,24 @@
+{
+  "artifact": {
+    "repository": "hypercycle-development/mosaic-open-platform",
+    "path": "scripts/adjudicate/addon-surface.json",
+    "commit": "cf3f5f7bf957dc2e0f160077579f7c30b557cee7",
+    "ref": "main",
+    "blobSha": "f0533d5d97cf7b7158ad72ee6d5a192668100108",
+    "sha256": "748c5d28e25c43f8e1d59c94e2d60c3b5d063ee2fb139b7b4a8e49ee5b3ac31e",
+    "size": 6603,
+    "retrievedAt": "2026-11-28"
+  },
+  "application": {
+    "name": "mosaic-companion",
+    "version": "0.1.13",
+    "commit": "7af40c8ba2ed283a67852a2d8378eec425d1f943",
+    "describe": "v0.1.13"
+  },
+  "notes": [
+    "The artifact was retrieved from the upstream repository's main branch at the commit named above.",
+    "It was NOT taken from a mosaic-companion release asset: at the time of retrieval the v0.1.13 release carried no addon-surface.json asset. mosaic-companion's release workflow now attaches one to each release, so a later pin may cite a release asset instead.",
+    "The application version and commit above are the values the artifact itself declares in its 'app' block; they describe the Mosaic Companion revision the surface was generated from.",
+    "sha256 is computed over the exact bytes of the vendored file, which are byte-identical to the upstream blob."
+  ]
+}

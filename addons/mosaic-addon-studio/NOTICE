@@ -1,0 +1,19 @@
+Mosaic Add-on Studio
+Copyright 2026 The Mosaic Add-on Studio authors
+
+Licensed under the MIT License. See the LICENSE file alongside this notice.
+
+This add-on bundles the following third-party software:
+
+- React (MIT License) — https://react.dev
+- React DOM (MIT License) — https://react.dev
+- Lucide React (ISC License) — https://lucide.dev
+- semver (ISC License) — https://github.com/npm/node-semver
+
+The Mosaic application facts this add-on checks add-ons against are vendored
+from the official Mosaic add-on surface specification:
+`scripts/adjudicate/addon-surface.json` in `hypercycle-development/mosaic-open-platform`,
+at commit cf3f5f7bf957dc2e0f160077579f7c30b557cee7 (SHA-256
+748c5d28e25c43f8e1d59c94e2d60c3b5d063ee2fb139b7b4a8e49ee5b3ac31e). They are
+used to check an add-on against what the application actually implements.
+The upstream provenance is recorded in `shared/addon-surface.provenance.json`.
