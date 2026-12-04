@@ -2,9 +2,9 @@
   "schema": 1,
   "app": {
     "name": "mosaic-companion",
-    "version": "0.1.13",
-    "commit": "7af40c8ba2ed283a67852a2d8378eec425d1f943",
-    "describe": "v0.1.13"
+    "version": "0.1.14",
+    "commit": "b7719b7e0ffafe641346a41b31781e5418bd8e7a",
+    "describe": "v0.1.13-71-gb7719b7"
   },
   "sinceHorizon": "0.1.10",
   "api": {
@@ -70,6 +70,22 @@
           "write": {
             "permission": null,
             "since": "0.1.10"
+          }
+        }
+      },
+      "folders": {
+        "methods": {
+          "list": {
+            "permission": null,
+            "since": null
+          },
+          "listGranted": {
+            "permission": null,
+            "since": null
+          },
+          "read": {
+            "permission": null,
+            "since": null
           }
         }
       },
@@ -223,6 +239,15 @@
       },
       "buckets:publish": {
         "since": "0.1.13"
+      },
+      "media:camera": {
+        "since": null
+      },
+      "media:microphone": {
+        "since": null
+      },
+      "folders:read": {
+        "since": null
       }
     },
     "reserved": [
@@ -293,10 +318,11 @@
       "Store",
       "Telescope",
       "Trophy",
+      "Video",
       "Wallet",
       "Zap"
     ],
-    "fallback": null
+    "fallback": "LayoutGrid"
   },
   "manifest": {
     "manifestVersion": 1,
