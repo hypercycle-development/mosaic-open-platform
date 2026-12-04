@@ -3,6 +3,7 @@
   "published": [
     "hyperinsight",
     "loops-addon",
-    "graph-addon"
+    "graph-addon",
+    "video-chat"
   ]
 }
