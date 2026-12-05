@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 1,
+  "id": "midnight-addon",
+  "version": "0.2.0",
+  "minAppVersion": "0.1.13",
+  "name": "Midnight City",
+  "description": "Your Midnight City agents at a glance: live status, vitals, skills and inventory, plus the Mosaic wallet and the midnight-wallet toolbox. Bring your own API token to manage your agents.",
+  "author": "notsoblack",
+  "ipcNamespace": "midnight",
+  "mountPoint": "tab",
+  "tab": {
+    "label": "Midnight",
+    "icon": "Star",
+    "order": 200
+  },
+  "renderer": {
+    "entry": "renderer/index.html"
+  },
+  "permissions": [
+    "wallet:read",
+    "mcp:read",
+    "mcp:call"
+  ],
+  "updates": {
+    "checkMode": "manual"
+  }
+}
