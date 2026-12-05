@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://*.midnight.city https://localhost:* http://localhost:*" />
+  <title>Midnight City</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z" />
+        </svg>
+        <div class="brand-text">
+          <h1>Midnight City</h1>
+          <span class="brand-sub">agents console</span>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <span id="net-pill" class="pill pill-muted">observer · idle</span>
+        <span id="wallet-pill" class="pill pill-muted" title="Mosaic wallet">wallet · —</span>
+        <span id="refresh-pill" class="pill pill-muted" title="Last refresh">—</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-refresh" class="btn btn-ghost" title="Refresh now">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.6V4h-4.6l1.8 1.8A6.5 6.5 0 1 0 5.5 12H4Zm16 0a8 8 0 0 1-13.7 5.7L4 15.4V20h4.6l-1.8-1.8A6.5 6.5 0 1 0 18.5 12H20Z"/></svg>
+          Refresh
+        </button>
+        <button id="btn-settings" class="btn btn-ghost" title="Credentials &amp; agents">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.9 4a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.4.9a7 7 0 0 0-2-1.2L16 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.4-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.4-.9a7 7 0 0 0 2 1.2L12 21h4l.4-2.6a7 7 0 0 0 2-1.2l2.4.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg>
+          Settings
+        </button>
+      </div>
+    </header>
+
+    <main class="board">
+      <aside class="rail">
+        <div class="rail-head">
+          <h2>Agents</h2>
+          <button id="btn-add-agent" class="btn btn-ghost btn-sm" title="Add an agent by ID">+ Add</button>
+        </div>
+        <ul id="agent-list" class="agent-list"></ul>
+        <p id="rail-hint" class="rail-hint"></p>
+      </aside>
+
+      <section id="detail" class="detail">
+        <div class="detail-empty">
+          <p class="detail-empty-title">No agent selected</p>
+          <p class="muted">Add your Midnight City API token in Settings to list your agents, or add an agent by its ID.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="strip">
+      <div class="strip-block">
+        <span class="label">Wallet</span>
+        <span id="wallet-address" class="mono value">—</span>
+      </div>
+      <div class="strip-block">
+        <span class="label">Balance</span>
+        <span id="wallet-balance" class="mono value">—</span>
+      </div>
+      <div class="strip-block">
+        <span class="label">Network</span>
+        <span id="wallet-network" class="mono value">—</span>
+      </div>
+      <div class="strip-block strip-grow">
+        <details class="toolbox">
+          <summary class="label">Toolbox · midnight-wallet MCP</summary>
+          <div class="toolbox-body">
+            <div class="toolbox-row">
+              <select id="tool-select" class="input"></select>
+              <input id="tool-args" class="input input-grow" placeholder='arguments JSON, e.g. {}' />
+              <button id="tool-run" class="btn btn-primary btn-sm">Run</button>
+            </div>
+            <pre id="tool-output" class="code"></pre>
+          </div>
+        </details>
+      </div>
+    </footer>
+
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+    <aside id="drawer" class="drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <h2>Settings</h2>
+        <button id="btn-drawer-close" class="btn btn-ghost btn-sm" title="Close">×</button>
+      </div>
+      <form id="settings-form" class="drawer-body" autocomplete="off">
+        <label class="field">
+          <span class="label">Observer URL</span>
+          <input id="set-url" class="input" type="url" required placeholder="https://www.midnight.city/observer" />
+          <span class="hint">Public read API. Reads need no token.</span>
+        </label>
+        <label class="field">
+          <span class="label">Midnight City API token</span>
+          <div class="input-row">
+            <input id="set-token" class="input input-grow" type="password" placeholder="paste your token" />
+            <button id="btn-token-show" class="btn btn-ghost btn-sm" type="button">Show</button>
+          </div>
+          <span class="hint">Only used to list the agents your account can control. Stored in this addon's local settings file on this machine — never sent anywhere but the observer.</span>
+        </label>
+        <div class="field">
+          <span class="label">Your agents</span>
+          <ul id="set-agent-list" class="set-agent-list"></ul>
+          <div class="input-row">
+            <input id="set-agent-id" class="input input-grow" placeholder="user-agent-…" pattern="user-agent-[a-z0-9]+" />
+            <button id="btn-agent-add" class="btn btn-ghost btn-sm" type="button">Add</button>
+          </div>
+          <span class="hint">With a token, <em>Sync from account</em> fills this list from the observer.</span>
+        </div>
+        <div class="drawer-actions">
+          <button id="btn-sync" class="btn btn-ghost" type="button">Sync from account</button>
+          <button id="btn-settings-save" class="btn btn-primary" type="submit">Save &amp; test</button>
+        </div>
+        <p id="settings-status" class="status"></p>
+      </form>
+    </aside>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
