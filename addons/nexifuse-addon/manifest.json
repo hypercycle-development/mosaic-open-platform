@@ -1,0 +1,24 @@
+{
+  "manifestVersion": 1,
+  "id": "nexifuse-addon",
+  "version": "0.1.0",
+  "name": "NexiFuse Delegation",
+  "description": "Delegate a Mosaic companion behind NexiFuse: consent-gated record access, PHI-blind attestations, and offline verification of every receipt.",
+  "author": "NexiFuse",
+  "homepage": "https://github.com/nexifuse/nexifuse-sdk",
+  "minAppVersion": "0.1.13",
+  "ipcNamespace": "nexifuse",
+  "mountPoint": "tab",
+  "tab": {
+    "label": "NexiFuse",
+    "icon": "Shield",
+    "order": 130
+  },
+  "renderer": {
+    "entry": "renderer/index.html"
+  },
+  "permissions": ["agents:read", "mcp:read", "mcp:call"],
+  "updates": {
+    "checkMode": "manual"
+  }
+}

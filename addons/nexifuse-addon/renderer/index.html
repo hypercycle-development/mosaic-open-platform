@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NexiFuse Delegation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="brandline">
+          <span class="logo" aria-hidden="true">◈</span>
+          <span class="brand">NexiFuse</span>
+          <span class="tag">companion delegation</span>
+        </div>
+        <h1>Delegate a companion <em>behind</em> NexiFuse.</h1>
+        <p class="lede">
+          A companion acts on a record only through consent-gated access, and every access or
+          derived action leaves a PHI-blind receipt that anyone can verify offline.
+        </p>
+      </header>
+
+      <div id="connection" class="connection" role="status" aria-live="polite">Connecting…</div>
+
+      <main>
+        <section class="card full" aria-labelledby="delegateTitle">
+          <div class="card-head">
+            <span class="step">1</span>
+            <div class="card-title">
+              <h2 id="delegateTitle">Delegate</h2>
+              <p>Pick a companion, scope the record, and open a gated access. Consent is checked first; deny-all is the default.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              Companion
+              <select id="companion"></select>
+            </label>
+            <label class="field">
+              Purpose
+              <select id="purpose">
+                <option value="treatment">treatment</option>
+                <option value="payment">payment</option>
+                <option value="operations">operations</option>
+                <option value="patient-access">patient-access</option>
+                <option value="research">research</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="field grow">
+              Subject DID
+              <input id="subject" spellcheck="false" autocomplete="off" placeholder="did:nxid:…" />
+            </label>
+            <label class="field narrow">
+              Draw ID
+              <input id="drawId" type="number" min="1" step="1" placeholder="1423" />
+            </label>
+            <label class="field">
+              Record type
+              <input id="recordType" placeholder="laboratory (optional)" />
+            </label>
+          </div>
+
+          <label class="field">
+            Scope · FHIR resource types
+            <input id="scope" placeholder="Observation, Patient" />
+          </label>
+
+          <label class="field">
+            Task brief for the companion
+            <textarea id="task" placeholder="e.g. Summarize the latest lab panel and flag anything outside the reference range."></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="btnConsent" class="secondary" type="button">Check consent</button>
+            <button id="btnRequest" class="primary" type="button">Request access &amp; delegate</button>
+            <button id="btnCopyBrief" class="ghost" type="button">Copy brief</button>
+          </div>
+
+          <div id="consentOut" class="stack"></div>
+          <div id="handleOut" class="stack"></div>
+          <pre id="briefOut" class="brief" hidden></pre>
+        </section>
+
+        <section class="card half" aria-labelledby="attestTitle">
+          <div class="card-head">
+            <span class="step">2</span>
+            <div class="card-title">
+              <h2 id="attestTitle">Attest the work</h2>
+              <p>Bind the companion's result to the exact inputs it used, without revealing them.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              Action
+              <select id="attestAction">
+                <option value="derive">derive</option>
+                <option value="read">read</option>
+                <option value="write">write</option>
+                <option value="grant">grant</option>
+                <option value="revoke">revoke</option>
+              </select>
+            </label>
+            <label class="field narrow">
+              Draw ID
+              <input id="attestDrawId" type="number" min="1" step="1" />
+            </label>
+            <label class="field">
+              Purpose
+              <select id="attestPurpose">
+                <option value="treatment">treatment</option>
+                <option value="payment">payment</option>
+                <option value="operations">operations</option>
+                <option value="patient-access">patient-access</option>
+                <option value="research">research</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            Inputs to commit (hashed locally, never sent)
+            <textarea id="attestInput" placeholder="Paste the exact inputs the companion used, e.g. the record content it read."></textarea>
+          </label>
+
+          <label class="field">
+            Inputs commitment
+            <input id="inputsHash" spellcheck="false" autocomplete="off" placeholder="kc:… (preferred) or sha256:…" />
+          </label>
+
+          <div class="actions">
+            <button id="btnHash" class="secondary" type="button">Compute sha256</button>
+            <button id="btnAttest" class="primary" type="button">Attest action</button>
+          </div>
+          <p class="hint">
+            A keyed commitment (<code>kc:</code>) hides the inputs from anyone holding the receipt.
+            A plain <code>sha256:</code> lets a holder test guesses, so use it only when the inputs
+            cannot be guessed.
+          </p>
+          <div id="attestOut" class="stack"></div>
+        </section>
+
+        <section class="card half" aria-labelledby="verifyTitle">
+          <div class="card-head">
+            <span class="step">3</span>
+            <div class="card-title">
+              <h2 id="verifyTitle">Verify</h2>
+              <p>Offline and deterministic. Paste any attestation and check it with zero trust in the issuer.</p>
+            </div>
+          </div>
+
+          <label class="field">
+            Attestation JSON
+            <textarea id="verifyInput" class="code" spellcheck="false" placeholder='{ "schema": "nexifuse.attest/v1", … }'></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="btnVerifyPaste" class="primary" type="button">Verify attestation</button>
+          </div>
+
+          <div id="verifyOut" class="stack"></div>
+        </section>
+
+        <section class="card full" aria-labelledby="receiptsTitle">
+          <div class="card-head">
+            <span class="step">✦</span>
+            <div class="card-title">
+              <h2 id="receiptsTitle">Receipts</h2>
+              <p>Stored locally in this add-on's data directory. Each one verifies without the record.</p>
+            </div>
+            <button id="btnClearReceipts" class="ghost small end" type="button">Clear all</button>
+          </div>
+          <div id="receipts" class="stack"></div>
+        </section>
+
+        <section class="card full setup" id="setup" aria-labelledby="setupTitle">
+          <div class="card-head">
+            <span class="step">⚙</span>
+            <div class="card-title">
+              <h2 id="setupTitle">Setup</h2>
+              <p>The NexiFuse engine runs as an MCP server; this page is the front door.</p>
+            </div>
+          </div>
+          <ol class="setup-list">
+            <li>Install Node 22+ and the NexiFuse packages: <code>npm install -g @nexifuse/mcp @nexifuse/cli</code></li>
+            <li>Seed a local workspace with synthetic data: <code>nxf demo</code> (writes to <code>~/.nexifuse</code>).</li>
+            <li>Add the server in <strong>Configuration → MCP</strong> with the config below, then connect it.</li>
+            <li>Reload this tab. The connection strip turns green when the four NexiFuse tools are visible.</li>
+          </ol>
+          <pre class="code-block">{
+  "mcpServers": {
+    "nexifuse": {
+      "command": "nexifuse-mcp",
+      "env": { "NEXIFUSE_HOME": "/home/you/.nexifuse" }
+    }
+  }
+}</pre>
+          <p class="hint">
+            Developer preview: the MCP server runs locally with synthetic data. Do not point it at
+            real patient data. A production Hub connection is not implemented in this release.
+          </p>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <span>NexiFuse add-on for MosAIc Companion</span>
+        <span class="dot-sep">·</span>
+        <span>nexifuse-sdk</span>
+        <span class="dot-sep">·</span>
+        <span>Attestations carry refs, hashes and codes only — never record bytes.</span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
