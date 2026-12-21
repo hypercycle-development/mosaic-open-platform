@@ -150,18 +150,22 @@ jobs:
       - name: Check out mosaic-companion at the pinned surface version
         id: companion
         run: |
-          REF=$(node -p "require('./base/scripts/adjudicate/addon-surface.json').app.describe")
           WANT=$(node -p "require('./base/scripts/adjudicate/addon-surface.json').app.commit")
-          echo "mosaic-companion $REF"
-          git clone --quiet --depth 1 --branch "$REF" \
-            https://github.com/hypercycle-development/mosaic-companion.git "${RUNNER_TEMP}/companion"
-          # The surface artifact records the commit it was generated from, and
-          # until now nothing compared it to what the tag actually resolves to.
-          # A moved tag would silently judge submissions against one revision
-          # while testing them against another.
+          echo "mosaic-companion $WANT"
+          # Check out the commit the surface was generated from, not
+          # `app.describe`: that field is a `git describe` label (for example
+          # v0.1.13-71-gb7719b7), which is not a branch or tag, so
+          # `git clone --branch` fails with exit 128 before any add-on is built.
+          # The commit is the authoritative pin, and the check below still
+          # proves the checkout matches it.
+          git init --quiet "${RUNNER_TEMP}/companion"
+          git -C "${RUNNER_TEMP}/companion" remote add origin \
+            https://github.com/hypercycle-development/mosaic-companion.git
+          git -C "${RUNNER_TEMP}/companion" fetch --quiet --depth 1 origin "$WANT"
+          git -C "${RUNNER_TEMP}/companion" checkout --quiet FETCH_HEAD
           GOT=$(git -C "${RUNNER_TEMP}/companion" rev-parse HEAD)
           if [ "$GOT" != "$WANT" ]; then
-            echo "::error::addon-surface.json was generated at $WANT but tag $REF now resolves to $GOT"
+            echo "::error::checked out $GOT but addon-surface.json pins $WANT"
             exit 1
           fi
           npm --prefix "${RUNNER_TEMP}/semver-only" install \
