@@ -8,43 +8,20 @@ import React, { useState, useMemo, useEffect } from 'react';
 import {
   GitBranch, Plus, Upload, Download, Trash2, Edit3, Play,
   X, ChevronRight, Clock, Layers, Zap, Bot, Server, Box,
-  CheckCircle, AlertTriangle
+  CheckCircle, AlertTriangle, ClipboardPaste
 } from 'lucide-react';
 import LoopBuilderModal from './LoopBuilderModal';
 import { StateManager } from '../../services/StateManager';
 import { publishLoop, retractLoopDraft } from '../../services/BucketPublisher';
 import type { SaveDestination } from '../../services/StateManager';
+import { validateLoopDrafts } from '../../services/loopImport';
+import type { Loop, LoopNode } from '../../types/loop';
 
 // ── Addon API Types ──────────────────────────────────────────────────────────
 
 interface AddonAPI {
   agents?: { list: () => Promise<any[]> };
   mcp?: { listServers: () => Promise<any[]> };
-}
-
-// ── Types ──────────────────────────────────────────────────────────────────
-
-interface LoopNode {
-  id: string;
-  type: 'vault-read' | 'vault-write' | 'agent-action' | 'mcp-call' | 'checkpointer' | 'verifier';
-  label: string;
-  sourceId?: string;
-}
-
-interface LoopEdge {
-  from: string;
-  to: string;
-}
-
-interface Loop {
-  id: string;
-  name: string;
-  description: string;
-  status: 'draft' | 'running' | 'paused' | 'error';
-  tag: 'graph-created' | 'custom';
-  nodes: LoopNode[];
-  edges: LoopEdge[];
-  createdAt: string;
 }
 
 // ── Demo Data (6 designs from screenshot) ────────────────────────────────────
@@ -242,6 +219,9 @@ const LoopsPanel: React.FC = () => {
   const [selectedLoop, setSelectedLoop] = useState<Loop | null>(null);
   const [showDetail, setShowDetail] = useState(false);
   const [showBuilder, setShowBuilder] = useState(false);
+  const [showPaste, setShowPaste] = useState(false);
+  const [pasteText, setPasteText] = useState('');
+  const [pasteMessage, setPasteMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [agents, setAgents] = useState<any[]>([]);
   const [mcps, setMcps] = useState<any[]>([]);
   // Outcome of the last Save/Share action. Null until one is taken, so nothing
@@ -318,21 +298,50 @@ const LoopsPanel: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
+  // One path for both file and paste: validate, de-duplicate, report.
+  const addValidatedLoops = (value: unknown): boolean => {
+    const result = validateLoopDrafts(value, new Set(loops.map(l => l.id)));
+    if (!result.ok) {
+      setPasteMessage({ ok: false, text: result.error });
+      return false;
+    }
+    if (result.loops.length === 0) {
+      setPasteMessage({ ok: true, text: `Nothing new — ${result.skipped.length} duplicate${result.skipped.length === 1 ? '' : 's'} skipped.` });
+      return false;
+    }
+    setLoops(prev => [...result.loops, ...prev]);
+    setPasteMessage({
+      ok: true,
+      text: `Added ${result.loops.length} loop${result.loops.length === 1 ? '' : 's'}${result.skipped.length ? `, skipped ${result.skipped.length} duplicate${result.skipped.length === 1 ? '' : 's'}` : ''}.`,
+    });
+    return true;
+  };
+
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
       try {
-        const imported = JSON.parse(ev.target?.result as string);
-        if (Array.isArray(imported)) {
-          setLoops(prev => [...imported, ...prev]);
-        }
-      } catch {
-        alert('Invalid JSON file');
+        addValidatedLoops(JSON.parse(ev.target?.result as string));
+      } catch (err) {
+        setPasteMessage({ ok: false, text: `Invalid JSON file: ${(err as Error).message}` });
       }
     };
     reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handlePasteImport = () => {
+    setPasteMessage(null);
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(pasteText);
+    } catch (err) {
+      setPasteMessage({ ok: false, text: `Invalid JSON: ${(err as Error).message}` });
+      return;
+    }
+    if (addValidatedLoops(parsed)) setPasteText('');
   };
 
   const isEmbedded = !!api;
@@ -363,6 +372,12 @@ const LoopsPanel: React.FC = () => {
               <input type="file" accept=".json" className="hidden" onChange={handleImport} />
             </label>
             <button
+              className="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded flex items-center gap-1"
+              onClick={() => setShowPaste(v => !v)}
+            >
+              <ClipboardPaste size={12} /> Paste draft
+            </button>
+            <button
               className="text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded flex items-center gap-1"
               onClick={() => setShowBuilder(true)}
             >
@@ -371,6 +386,41 @@ const LoopsPanel: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {showPaste && (
+        <div className="border-b border-gray-800 px-5 py-3 bg-gray-900/40">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xs text-gray-300 font-medium">Paste a loop draft</span>
+            <span className="text-[10px] text-gray-500">JSON array or one loop object. Validated and de-duplicated before it is added.</span>
+          </div>
+          <textarea
+            value={pasteText}
+            onChange={(e) => setPasteText(e.target.value)}
+            placeholder='[{ "id": "loop-midskills-wallet-...", "name": "...", "nodes": [...], "edges": [...] }]'
+            className="w-full h-40 bg-gray-950 border border-gray-800 rounded p-2 text-xs font-mono text-gray-300 resize-y"
+          />
+          <div className="flex items-center gap-2 mt-2">
+            <button
+              className="text-xs bg-purple-600 hover:bg-purple-500 text-white px-3 py-1.5 rounded disabled:opacity-40"
+              onClick={handlePasteImport}
+              disabled={!pasteText.trim()}
+            >
+              Add draft
+            </button>
+            <button
+              className="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded"
+              onClick={() => { setPasteText(''); setPasteMessage(null); }}
+            >
+              Clear
+            </button>
+            {pasteMessage && (
+              <span className={`text-[11px] ${pasteMessage.ok ? 'text-emerald-400' : 'text-red-400'}`}>
+                {pasteMessage.text}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* ── Tabs + Filters ──────────────────────────────────────────────── */}
       <div className="flex items-center justify-between px-5 py-3 border-b border-gray-800">
