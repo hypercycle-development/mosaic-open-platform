@@ -1,0 +1,1616 @@
+{
+ "source": "https://midskills.sevryn.xyz/api/skills",
+ "fetchedAt": "2026-12-24",
+ "note": "Cached Midskills catalog metadata used when the live site API is unreachable from the add-on webview. Live registry data from raw.githubusercontent.com is merged on top.",
+ "skills": {
+  "midnight-environment-setup": {
+   "name": "Midnight Environment Setup",
+   "category": "foundation",
+   "difficulty": "beginner",
+   "taskHint": "Set up Compact, Docker, and proof server before building",
+   "routerBullets": [
+    "Detect OS, shell, Docker, VS Code, and Compact; install missing tooling automatically.",
+    "Configure PATH, update compiler, start proof server, and verify the full dev stack."
+   ],
+   "tags": [
+    "Setup",
+    "Compact",
+    "Docker",
+    "Proof Server"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "why-midnight": {
+   "name": "Why Midnight",
+   "category": "foundation",
+   "difficulty": "beginner",
+   "taskHint": "Understand Midnight's architecture, privacy model, and ZK approach",
+   "routerBullets": [
+    "Data protection blockchain with public/private state, selective disclosure, and zk-SNARKs.",
+    "Why it exists, how it works, and the privacy guarantees it provides."
+   ],
+   "tags": [
+    "Privacy",
+    "ZK-SNARKs",
+    "Architecture"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-10-10T07:31:44.000Z",
+    "source": "unchanged-since",
+    "version": "v1.0.9",
+    "ageDays": 75
+   }
+  },
+  "zk-vs-fhe-vs-mpc": {
+   "name": "ZK vs FHE vs MPC",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Compare ZK vs FHE vs MPC for privacy-preserving computation",
+   "routerBullets": [
+    "Tradeoffs across zero-knowledge proofs, fully homomorphic encryption, and secure multi-party computation.",
+    "When each fits a privacy DApp, and why Midnight uses zk-SNARKs via Compact."
+   ],
+   "tags": [
+    "Privacy",
+    "ZK",
+    "FHE",
+    "MPC",
+    "Cryptography"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-10-10T07:31:44.000Z",
+    "source": "unchanged-since",
+    "version": "v1.0.9",
+    "ageDays": 75
+   }
+  },
+  "1am-wallet": {
+   "name": "1AM Wallet",
+   "category": "wallet",
+   "difficulty": "intermediate",
+   "taskHint": "Integrate 1AM wallet for dust-free flow",
+   "routerBullets": [
+    "Detect, connect, and wire 1AM browser extension into frontend.",
+    "Provider setup, contract deployment, and dust-free transaction flow."
+   ],
+   "tags": [
+    "1AM",
+    "Wallet",
+    "Dust-free"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   }
+  },
+  "react-wallet-connector": {
+   "name": "React Wallet Connector",
+   "category": "wallet",
+   "difficulty": "beginner",
+   "taskHint": "Build a React app with wallet connect/disconnect via DApp Connector API",
+   "routerBullets": [
+    "Scaffold a React + Vite app with DApp Connector API wallet connection.",
+    "`window.midnight` enumeration, connect/disconnect UI, unshielded address display."
+   ],
+   "tags": [
+    "React",
+    "DApp Connector",
+    "Wallet"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "dynamic-midnight-wallet": {
+   "name": "Dynamic Midnight Wallet",
+   "category": "wallet",
+   "difficulty": "intermediate",
+   "taskHint": "Integrate Dynamic.xyz Midnight wallets (external 1AM or embedded MPC)",
+   "routerBullets": [
+    "DynamicContextProvider + MidnightWalletConnectors or DynamicWaasMidnightConnectors.",
+    "Three surfaces (unshielded, shielded, DUST), balances, sendBalance, registerDust."
+   ],
+   "tags": [
+    "Dynamic.xyz",
+    "Wallet",
+    "DUST",
+    "1AM"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-07T21:45:38.000Z",
+    "source": "changed",
+    "version": "v1.0.17",
+    "ageDays": 16
+   }
+  },
+  "gero-wallet": {
+   "name": "Gero Wallet",
+   "category": "wallet",
+   "difficulty": "intermediate",
+   "taskHint": "Connect a dApp to Gero Wallet (DApp Connector, DUST, proof servers)",
+   "routerBullets": [
+    "Standard DApp Connector detection (UUID keys, apiVersion 4), session reuse, delegated proving.",
+    "In-wallet DUST from NIGHT/cNIGHT, proof-server choice, Stagenet; Ledger 9 support NEEDS CHECK."
+   ],
+   "tags": [
+    "Gero",
+    "Wallet",
+    "DUST",
+    "DApp Connector"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "example-passport-dapp": {
+   "name": "Example Passport Dapp",
+   "category": "full-template",
+   "difficulty": "intermediate",
+   "taskHint": "Build and run the Midnight Passport foundations dApp",
+   "routerBullets": [
+    "Clone templates/passport-dapp; Docker localnet + Compact + Vite one-command demo.",
+    "Passkey onboarding, identity registry, deposit_night, restore, E2E checks."
+   ],
+   "tags": [
+    "Passport",
+    "Template",
+    "Passkey",
+    "Localnet"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   },
+   "templatePath": "templates/passport-dapp"
+  },
+  "midnight-passport": {
+   "name": "Midnight Passport",
+   "category": "wallet",
+   "difficulty": "intermediate",
+   "taskHint": "Integrate Midnight Passport (passkey Night ID + custody account)",
+   "routerBullets": [
+    "WebAuthn PRF device secrets, per-user custody Compact contracts, Night ID registry.",
+    "PassportAccount + IdentityRegistry client APIs, witnesses, session rules (no secret storage)."
+   ],
+   "tags": [
+    "Passport",
+    "Passkey",
+    "Night ID",
+    "Custody"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "passport-connect": {
+   "name": "Passport Connect",
+   "category": "wallet",
+   "difficulty": "intermediate",
+   "taskHint": "Add a Connect with Passport button (official SDK beta, spending grant)",
+   "routerBullets": [
+    "Official @midnightntwrk/passport beta: grant scope, redirect, /granted callback, on-chain check, reconnect.",
+    "Every connection state and refusal reason, ACC file check, Vite setup. Test networks only."
+   ],
+   "tags": [
+    "Passport",
+    "Grant",
+    "Connect",
+    "Wallet"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-23T14:00:47.472Z",
+    "source": "changed",
+    "version": "v1.0.18",
+    "ageDays": 1
+   }
+  },
+  "passport-signed-sign-in": {
+   "name": "Passport Signed Sign-In",
+   "category": "wallet",
+   "difficulty": "intermediate",
+   "taskHint": "Log users in with Passport and create a server session (official SDK beta)",
+   "routerBullets": [
+    "Server nonce, signInUrl, /signed-in callback, verifySignIn on the server; no SDK in the browser.",
+    "Atomic session-bound nonces, every refusal reason and outage. Test networks only."
+   ],
+   "tags": [
+    "Passport",
+    "Sign-In",
+    "Authentication",
+    "Passkey"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-23T14:00:47.472Z",
+    "source": "changed",
+    "version": "v1.0.18",
+    "ageDays": 1
+   }
+  },
+  "passport-acc-setup": {
+   "name": "Passport ACC Setup",
+   "category": "wallet",
+   "difficulty": "intermediate",
+   "taskHint": "Set up, verify or upgrade the Passport contract (ACC) files, or fix ARTIFACT_PIN errors",
+   "routerBullets": [
+    "Checksum, manifest pin and contract hash check; Node, Vite and esbuild loading; safe /acc/ route.",
+    "SDK upgrade procedure, CI, and every ARTIFACT_* error with its fix. Test networks only."
+   ],
+   "tags": [
+    "Passport",
+    "ACC",
+    "Setup",
+    "Troubleshooting"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-23T14:00:47.472Z",
+    "source": "changed",
+    "version": "v1.0.18",
+    "ageDays": 1
+   }
+  },
+  "compact": {
+   "name": "Compact",
+   "category": "foundation",
+   "difficulty": "beginner",
+   "taskHint": "Write Compact smart contracts",
+   "routerBullets": [
+    "The four mandatory pieces of every contract, type system, circuits as constraints.",
+    "Witnesses, `disclose()`, ledger ADTs, standard library, and security patterns."
+   ],
+   "tags": [
+    "Compact",
+    "Circuits",
+    "Witnesses"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-23T14:00:47.472Z",
+    "source": "changed",
+    "version": "v1.0.18",
+    "ageDays": 1
+   }
+  },
+  "testing": {
+   "name": "Testing",
+   "category": "foundation",
+   "difficulty": "beginner",
+   "taskHint": "Debug Compact contracts, read errors, manage versions",
+   "routerBullets": [
+    "Static vs dynamic errors, reading compiler messages, `--skip-zk` dev loop.",
+    "Version management across 6 components, common debugging patterns."
+   ],
+   "tags": [
+    "Testing",
+    "Compiler",
+    "Versions"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   }
+  },
+  "midnight-common-errors": {
+   "name": "Common Errors",
+   "category": "foundation",
+   "difficulty": "beginner",
+   "taskHint": "Look up an error message or code and fix it",
+   "routerBullets": [
+    "Error string or numeric code in; cause, fix, and the skill that explains it out.",
+    "Covers compiler, runtime, Midnight.js, wallets, indexer, node rejections, Docker, and Next.js."
+   ],
+   "tags": [
+    "Errors",
+    "Debugging",
+    "Troubleshooting"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-07T21:45:38.000Z",
+    "source": "changed",
+    "version": "v1.0.17",
+    "ageDays": 16
+   }
+  },
+  "midnight-version-matrix": {
+   "name": "Version Compatibility Matrix",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Pick package versions that work together, or upgrade safely",
+   "routerBullets": [
+    "Pinned toolchain, language version, packages, and Docker images as one tested set.",
+    "Exact install commands, package scopes, and removed packages. Live copy at /api/versions."
+   ],
+   "tags": [
+    "Versions",
+    "Compatibility",
+    "Setup"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   }
+  },
+  "midnight-doctor": {
+   "name": "Doctor",
+   "category": "foundation",
+   "difficulty": "beginner",
+   "taskHint": "Check my setup and project against the tested versions",
+   "routerBullets": [
+    "Read-only script: Node, Compact devtools/toolchain, Docker images, proof server, package.json pins, pragmas.",
+    "FAIL/WARN report with one exact fix per finding; run it before debugging version errors."
+   ],
+   "tags": [
+    "Doctor",
+    "Setup",
+    "Versions",
+    "Debugging"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   }
+  },
+  "midnight-security-checklist": {
+   "name": "Security Checklist",
+   "category": "domain",
+   "difficulty": "advanced",
+   "taskHint": "Run a pre-ship security and privacy gate",
+   "routerBullets": [
+    "Pass/fail checklist over disclosure, crypto, witnesses, auth, transaction phases, keys, and deploy.",
+    "Each item links to the midnight-security section that explains it."
+   ],
+   "tags": [
+    "Security",
+    "Privacy",
+    "Audit",
+    "Checklist"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-23T14:00:47.472Z",
+    "source": "changed",
+    "version": "v1.0.18",
+    "ageDays": 1
+   }
+  },
+  "midnight-testing-checklist": {
+   "name": "Testing Checklist",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Decide what to test and find gaps before a release",
+   "routerBullets": [
+    "Checklist across --skip-zk logic tests, negative/privacy tests, devnet E2E with testkit-js, frontend, and CI.",
+    "Names the missing tests and links to the skills that show how to write them."
+   ],
+   "tags": [
+    "Testing",
+    "Checklist",
+    "CI"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   }
+  },
+  "compact-language-engineering": {
+   "name": "Compact Language Engineering",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Build or fix Compact parsers, grammars, highlighters, or language servers",
+   "routerBullets": [
+    "Grammar source of truth (parser.ss/lexer.ss at the toolchain tag), full token spec, precedence table, verified ambiguity hazards.",
+    "tree-sitter-compact gaps, Grammar-Kit/JFlex port, Nite LSP design, differential test harness with the compiler as oracle."
+   ],
+   "tags": [
+    "Compact",
+    "Grammar",
+    "Parser",
+    "Tree-sitter",
+    "Grammar-Kit"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "multinetwork": {
+   "name": "Multinetwork",
+   "category": "sdk",
+   "difficulty": "advanced",
+   "taskHint": "Build a single dApp targeting all networks from one codebase",
+   "routerBullets": [
+    "Unified provider builder, wallet abstraction, proof server routing.",
+    "Contract registry, deploy scripts, DUST flow per network."
+   ],
+   "tags": [
+    "Multinetwork",
+    "Deploy",
+    "DUST"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "midnight-js": {
+   "name": "Midnight.js",
+   "category": "sdk",
+   "difficulty": "intermediate",
+   "taskHint": "Wire up SDK providers, wallets, deploy/call contracts",
+   "routerBullets": [
+    "TypeScript SDK: provider wiring, wallet SDK (HDWallet, WalletFacade, Shielded/Unshielded/Dust).",
+    "Contract deployment, circuit calls, DUST generation, private state, testkit."
+   ],
+   "tags": [
+    "SDK",
+    "Wallet",
+    "Deploy"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "dust-gas-sponsorship": {
+   "name": "DUST Gas Sponsorship",
+   "category": "sdk",
+   "difficulty": "intermediate",
+   "taskHint": "Sponsor DUST fees so users with zero DUST can transact (gasless UX)",
+   "routerBullets": [
+    "Two-sided flow: user balances ['shielded','unshielded'] and finalizes, sponsor balances ['dust'] and submits.",
+    "Sponsor service policy (auth, rate limit, cap, contract check), DUST sizing and monitoring, NIGHTGATE and Capacity Exchange."
+   ],
+   "tags": [
+    "DUST",
+    "Sponsorship",
+    "Gasless",
+    "Fees",
+    "Wallet SDK"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-07T21:45:38.000Z",
+    "source": "changed",
+    "version": "v1.0.17",
+    "ageDays": 16
+   }
+  },
+  "midnight-indexer": {
+   "name": "Indexer",
+   "category": "sdk",
+   "difficulty": "intermediate",
+   "taskHint": "Query blockchain data, watch contract state, subscribe to events",
+   "routerBullets": [
+    "GraphQL queries and subscriptions, contract state reads, transaction lookups.",
+    "Real-time event watching, offset/null bug workaround, TypeScript helpers."
+   ],
+   "tags": [
+    "Indexer",
+    "GraphQL",
+    "Events"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   }
+  },
+  "ankr-midnight": {
+   "name": "Ankr Midnight RPC",
+   "category": "sdk",
+   "difficulty": "intermediate",
+   "taskHint": "Integrate Ankr RPC for Midnight testnet and mainnet",
+   "routerBullets": [
+    "Create Ankr project, copy HTTPS/WSS Midnight endpoints with API key.",
+    "JSON-RPC client for midnight_*, system_*, chain_*; wire into midnight-js node URL."
+   ],
+   "tags": [
+    "Ankr",
+    "RPC",
+    "JSON-RPC",
+    "Provider"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-11-22T09:03:45.000Z",
+    "source": "changed",
+    "version": "v1.0.12",
+    "ageDays": 32
+   }
+  },
+  "midnight-security": {
+   "name": "Security",
+   "category": "domain",
+   "difficulty": "advanced",
+   "taskHint": "Privacy audit checklist, prevent data leaks, defensive Compact patterns",
+   "routerBullets": [
+    "Privacy audit checklist, data leak patterns, commitment/nullifier design.",
+    "Witness trust, front-running resistance, transaction semantics."
+   ],
+   "tags": [
+    "Security",
+    "Audit",
+    "Privacy"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-23T14:00:47.472Z",
+    "source": "changed",
+    "version": "v1.0.18",
+    "ageDays": 1
+   }
+  },
+  "android-example-voting": {
+   "name": "Android Example Voting",
+   "category": "full-template",
+   "difficulty": "intermediate",
+   "taskHint": "Build a voting/poll dApp on Midnight targeting Android",
+   "routerBullets": [
+    "Build a voting/poll dApp on Midnight using the Kuira Android SDK.",
+    "Compact smart contract, passkey-derived identity, embedded wallet, Compose UI, on-device ZK proving."
+   ],
+   "tags": [
+    "Android",
+    "Voting",
+    "Kuira"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   }
+  },
+  "example-counter": {
+   "name": "Example Counter",
+   "category": "full-template",
+   "difficulty": "intermediate",
+   "taskHint": "Complete DApp reference: wallet, deploy, interact (use as template)",
+   "routerBullets": [
+    "Complete DApp reference: headless wallet, CLI, counter contract.",
+    "DUST generation, deploy, interaction, standalone mode."
+   ],
+   "tags": [
+    "Counter",
+    "CLI",
+    "Headless"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   },
+   "templatePath": "templates/counter-dapp"
+  },
+  "hello-world": {
+   "name": "Example Hello World",
+   "category": "full-template",
+   "difficulty": "intermediate",
+   "taskHint": "Build a complete Midnight Network hello-world DApp from scratch using Compact smart contract, headless Node.js tests with vitest, and testkit-js FluentWalletBuilder.",
+   "routerBullets": [
+    "Build a complete Midnight Network hello-world DApp from scratch using Compact smart contract, headless Node.js tests with vitest, and testkit-js FluentWalletBuilder."
+   ],
+   "tags": [
+    "Hello world",
+    "Vitest",
+    "Testkit"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   }
+  },
+  "example-payment-dapp": {
+   "name": "Example Payment Dapp",
+   "category": "full-template",
+   "difficulty": "advanced",
+   "taskHint": "Build a privacy-preserving payment vault with 1AM wallet",
+   "routerBullets": [
+    "Build a privacy-preserving payment vault: users deposit/withdraw tNIGHT through a Compact smart contract with zero gas fees via the 1AM wallet."
+   ],
+   "tags": [
+    "Payment vault",
+    "1AM",
+    "tNIGHT"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "example-locker-dapp": {
+   "name": "Example Locker Dapp",
+   "category": "full-template",
+   "difficulty": "advanced",
+   "taskHint": "Build a time-lock vault dApp on Midnight",
+   "routerBullets": [
+    "Time-lock vault: lock unshielded NIGHT until a Unix deadline; beneficiary releases via `blockTimeGte` and witness auth."
+   ],
+   "tags": [
+    "Time-lock",
+    "Vault",
+    "NIGHT"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   },
+   "templatePath": "templates/locker-dapp"
+  },
+  "example-leaderboard-dapp": {
+   "name": "Example Leaderboard Dapp",
+   "category": "full-template",
+   "difficulty": "advanced",
+   "taskHint": "Build a privacy-preserving leaderboard DApp on Midnight",
+   "routerBullets": [
+    "Arcade leaderboard with privacy modes, `persistentHash` owner commitments, and `verifyOwnership` ZK proofs.",
+    "Next.js + 1AM wallet template with indexer reads and low-level deploy/call."
+   ],
+   "tags": [
+    "Leaderboard",
+    "ZK proofs",
+    "Arcade"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   },
+   "templatePath": "templates/leaderboard-dapp"
+  },
+  "example-private-party-dapp": {
+   "name": "Example Private Party Dapp",
+   "category": "full-template",
+   "difficulty": "beginner",
+   "taskHint": "Build a private party RSVP dApp with privacy boundary on Midnight",
+   "routerBullets": [
+    "Private RSVP with `persistentCommit` and DApp-specific public keys — no witnesses.",
+    "Unshielded NIGHT check-in crosses the privacy boundary; Next.js + 1AM frontend template.",
+    "Official vitest devnet test harness in `example-private-party` repo."
+   ],
+   "tags": [
+    "Private party",
+    "RSVP",
+    "Privacy boundary",
+    "persistentCommit"
+   ],
+   "author": "tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   },
+   "templatePath": "templates/private-party-dapp"
+  },
+  "example-private-reserve-auction": {
+   "name": "Example Private Reserve Auction",
+   "category": "full-template",
+   "difficulty": "advanced",
+   "taskHint": "Build a private reserve auction dApp with hidden reserve price and private bidders",
+   "routerBullets": [
+    "Hidden reserve price via persistentCommit, public bids with private bidder identities.",
+    "Map/Counter tracking, auction auto-close, privacy boundary on claim via unshielded payment.",
+    "Next.js + 1AM wallet frontend with seller/bidder role cards and indexer polling."
+   ],
+   "tags": [
+    "Auction",
+    "Private auction",
+    "Reserve price",
+    "persistentCommit"
+   ],
+   "author": "tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   },
+   "templatePath": "templates/private-reserve-auction-dapp"
+  },
+  "example-zk-loan-application": {
+   "name": "Example ZK Loan Application",
+   "category": "full-template",
+   "difficulty": "advanced",
+   "taskHint": "Build a ZK loan application with attestation on Midnight",
+   "routerBullets": [
+    "Private credit scoring with Schnorr attestation — score, income, and tenure never touch the ledger.",
+    "Monorepo: Compact contract + attestation API + CLI; optional Next.js + 1AM frontend (leaderboard-dapp pattern)."
+   ],
+   "tags": [
+    "ZK Loan",
+    "Attestation",
+    "Schnorr",
+    "DeFi"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": true,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "nft": {
+   "name": "NFT",
+   "category": "domain",
+   "difficulty": "advanced",
+   "taskHint": "Build NFTs (shielded + unshielded) with OpenZeppelin",
+   "routerBullets": [
+    "Build shielded and unshielded NFTs on Midnight.",
+    "OpenZeppelin NonFungibleToken, mint, transfer, metadata, privacy patterns."
+   ],
+   "tags": [
+    "NFT",
+    "OpenZeppelin",
+    "Shielded"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-11-24T19:54:54.000Z",
+    "source": "changed",
+    "version": "v1.0.14",
+    "ageDays": 29
+   }
+  },
+  "token-transfers": {
+   "name": "Token Transfers",
+   "category": "domain",
+   "difficulty": "intermediate",
+   "taskHint": "Token transfers, balance flows, multi-party txs",
+   "routerBullets": [
+    "Shielded and unshielded token transfers.",
+    "Balance queries, multi-party flows, transaction semantics."
+   ],
+   "tags": [
+    "Tokens",
+    "Transfers",
+    "Shielded"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-07T21:45:38.000Z",
+    "source": "changed",
+    "version": "v1.0.17",
+    "ageDays": 16
+   }
+  },
+  "midnight-consensus": {
+   "name": "Midnight Consensus",
+   "category": "foundation",
+   "difficulty": "advanced",
+   "taskHint": "Understand Midnight consensus — AURA, GRANDPA, and Partnerchain validators",
+   "routerBullets": [
+    "Modified Substrate consensus: AURA for block production, GRANDPA for finality.",
+    "Custom validator set with Cardano SPO delegation and optional permissioned validators."
+   ],
+   "tags": [
+    "Consensus",
+    "AURA",
+    "GRANDPA",
+    "Partnerchain"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-10-10T07:31:44.000Z",
+    "source": "unchanged-since",
+    "version": "v1.0.9",
+    "ageDays": 75
+   }
+  },
+  "midnight-cryptography": {
+   "name": "Midnight Cryptography",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Explain Midnight node cryptography — hashes and signature schemes",
+   "routerBullets": [
+    "Blake2-256 for block hashes; twoxhash for trie storage keys.",
+    "sr25519 (AURA), ECDSA (Partnerchain), Ed25519 (GRANDPA + libp2p)."
+   ],
+   "tags": [
+    "Cryptography",
+    "Blake2",
+    "Signatures",
+    "Node"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-10-10T07:31:44.000Z",
+    "source": "unchanged-since",
+    "version": "v1.0.9",
+    "ageDays": 75
+   }
+  },
+  "midnight-onchain-logic": {
+   "name": "Onchain Logic and State",
+   "category": "foundation",
+   "difficulty": "advanced",
+   "taskHint": "Explain Midnight on-chain logic — runtime, pallets, and pallet-midnight",
+   "routerBullets": [
+    "Polkadot SDK WASM runtime with FRAME pallets including pallet-midnight.",
+    "Proof verification, ZSwap and contract ops, Patricia-Merkle state commitments."
+   ],
+   "tags": [
+    "Runtime",
+    "FRAME",
+    "pallet-midnight",
+    "WASM"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-10-10T07:31:44.000Z",
+    "source": "unchanged-since",
+    "version": "v1.0.9",
+    "ageDays": 75
+   }
+  },
+  "midnight-p2p-networking": {
+   "name": "P2P Networking",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Configure or debug Midnight P2P networking and peer discovery",
+   "routerBullets": [
+    "Bootstrap, mDNS, and Kademlia DHT discovery strategies.",
+    "Noise + Yamux upgrades; Ping, Request-Response, and Notification substreams."
+   ],
+   "tags": [
+    "P2P",
+    "libp2p",
+    "Networking",
+    "Discovery"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-10-10T07:31:44.000Z",
+    "source": "unchanged-since",
+    "version": "v1.0.9",
+    "ageDays": 75
+   }
+  },
+  "midnight-rpc": {
+   "name": "RPC Interface",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Query Midnight node RPC — contract state, ZSwap, and ledger methods",
+   "routerBullets": [
+    "Custom midnight_* JSON-RPC methods for contract and ledger state.",
+    "Polkadot SDK defaults, Partnerchain RPCs, and validator RPC security."
+   ],
+   "tags": [
+    "RPC",
+    "JSON-RPC",
+    "Node",
+    "API"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-11-22T09:03:45.000Z",
+    "source": "changed",
+    "version": "v1.0.12",
+    "ageDays": 32
+   }
+  },
+  "midnight-storage": {
+   "name": "Storage",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Explain Midnight on-chain storage — ParityDB, trie, and state roots",
+   "routerBullets": [
+    "ParityDB key-value store with Patricia-Merkle trie state commitments.",
+    "twoxhash for fast storage keys; inclusion proofs for on-chain data."
+   ],
+   "tags": [
+    "Storage",
+    "ParityDB",
+    "Merkle trie",
+    "State"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-10-10T07:31:44.000Z",
+    "source": "unchanged-since",
+    "version": "v1.0.9",
+    "ageDays": 75
+   }
+  },
+  "midnight-transactions": {
+   "name": "Transactions",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Explain Midnight transaction lifecycle — proofs, pool, and execution",
+   "routerBullets": [
+    "Unsigned proof-embedded transactions from the Midnight Ledger.",
+    "Pool well-formedness → runtime proof verification → state commit."
+   ],
+   "tags": [
+    "Transactions",
+    "Proofs",
+    "ZSwap",
+    "Lifecycle"
+   ],
+   "author": "Kali-Decoder",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "aging",
+    "date": "2026-10-10T07:31:44.000Z",
+    "source": "unchanged-since",
+    "version": "v1.0.9",
+    "ageDays": 75
+   }
+  },
+  "midnight-mip-planning": {
+   "name": "MIP Planning",
+   "category": "foundation",
+   "difficulty": "intermediate",
+   "taskHint": "Plan or write a MIP/MPS, or check a MIP's status",
+   "routerBullets": [
+    "MIP vs MPS vs CoIP, the real template, editor feedback patterns, and the Draft → Proposed → Accepted → Active path.",
+    "Skill verdicts (BUILDABLE NOW / DRAFT AGAINST PROPOSAL / WATCH / NO MIP) and the MidSkills-to-MIP watchlist."
+   ],
+   "tags": [
+    "MIP",
+    "MPS",
+    "Governance",
+    "Standards",
+    "Proposals"
+   ],
+   "author": "Tusharpamnani",
+   "version": "1.0.0",
+   "tools": [
+    "cursor",
+    "claude",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "kiro",
+    "opencode"
+   ],
+   "featured": false,
+   "freshness": {
+    "status": "fresh",
+    "date": "2026-12-01T18:55:14.000Z",
+    "source": "changed",
+    "version": "v1.0.16",
+    "ageDays": 22
+   }
+  }
+ }
+}

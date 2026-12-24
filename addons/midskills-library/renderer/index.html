@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://midskills.sevryn.xyz" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Midskills Command Center</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-ui-theme="light">
+  <div class="app">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="brand" id="brand-home" type="button" title="Midskills Command Center home" aria-label="Midskills Command Center home">
+          <span class="brand-word">MIDSKILLS</span>
+          <span class="brand-sub">Command Center</span>
+        </button>
+
+        <a class="version-badge" id="version-badge" href="#" title="Registry version" aria-label="Registry version">
+          <svg class="version-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+          <span class="version-text" id="version-text">—</span>
+          <span class="version-pill" id="version-pill">Latest</span>
+        </a>
+
+        <nav class="site-nav" role="tablist" aria-label="Sections">
+          <button class="nav-link active" data-view="library" role="tab" aria-selected="true" type="button">Skills</button>
+          <button class="nav-link" data-view="packs" role="tab" aria-selected="false" type="button">Packs <span id="pack-count" class="nav-count">0</span></button>
+          <button class="nav-link" data-view="companions" role="tab" aria-selected="false" type="button">Companions</button>
+        </nav>
+
+        <div class="header-right">
+          <label class="header-search" for="global-search">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input id="global-search" type="search" placeholder="Search skills" autocomplete="off" spellcheck="false" />
+            <kbd>Ctrl K</kbd>
+          </label>
+          <span id="source-pill" class="source-pill" data-state="warn"><span class="status-dot" aria-hidden="true"></span><span id="source-pill-text">connecting</span></span>
+          <button id="btn-theme" class="icon-btn" type="button" title="Switch light / dark theme" aria-label="Switch light or dark theme"></button>
+          <button id="btn-refresh" class="icon-btn" type="button" title="Refresh registry" aria-label="Refresh registry"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <!-- ── SKILLS / LIBRARY ─────────────────────────────────────────── -->
+      <section id="view-library" class="view active">
+        <div id="library-browse" class="page">
+          <section class="hero command-hero" aria-label="Command center">
+            <div class="hero-copy">
+              <p class="eyebrow deck-eyebrow"><span class="live-dot" aria-hidden="true"></span> MIDSKILLS × MOSAIC COMMAND CENTER</p>
+              <h1 class="hero-title">Skill Command Center</h1>
+              <p class="hero-sub">Pick the skills your companion needs and put them in a pack. One click turns that pack into a Box inside Vault — then delegate that Box to any companion under Agent Access.</p>
+              <p class="hero-links">
+                New here?
+                <button id="btn-how" class="text-link strong" type="button">How it works in 3 steps</button>
+                <span class="dot-sep">·</span>
+                <button id="btn-journey" class="text-link strong" type="button">Run a starter mission</button>
+              </p>
+            </div>
+
+            <button id="mascot-btn" class="mascot-card surface" type="button" title="Boop BIT for a mission tip" aria-label="BIT the mission buddy — click for a tip">
+              <span class="mascot-bubble" id="mascot-bubble">Waking up the skill registry…</span>
+              <svg class="mascot" viewBox="0 0 180 132" role="img" aria-label="BIT the mission buddy">
+                <ellipse class="shadow" cx="90" cy="123" rx="46" ry="6"></ellipse>
+                <line class="line" x1="90" y1="22" x2="90" y2="36"></line>
+                <circle class="antenna-tip" cx="90" cy="16" r="6"></circle>
+                <rect class="shell" x="24" y="58" width="14" height="28" rx="7"></rect>
+                <rect class="shell" x="142" y="58" width="14" height="28" rx="7"></rect>
+                <rect class="shell" x="36" y="34" width="108" height="76" rx="24"></rect>
+                <rect class="visor" x="52" y="51" width="76" height="36" rx="14"></rect>
+                <g class="eyes">
+                  <rect class="eye" x="66" y="61" width="13" height="16" rx="6"></rect>
+                  <rect class="eye" x="101" y="61" width="13" height="16" rx="6"></rect>
+                </g>
+                <circle class="mouth" cx="80" cy="96" r="2.5"></circle>
+                <circle class="mouth" cx="90" cy="96" r="2.5"></circle>
+                <circle class="mouth" cx="100" cy="96" r="2.5"></circle>
+                <path class="shell" d="M22 92c-6 2-9 8-8 15 1 4 4 5 8 3l10-5"></path>
+                <path class="shell" d="M158 86c7-3 13 2 14 8 1 4-2 6-6 5l-10-2"></path>
+                <path class="spark" d="M158 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"></path>
+                <path class="spark spark-2" d="M22 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"></path>
+              </svg>
+              <span class="mascot-name">BIT <span class="mascot-role">Mission Buddy</span></span>
+            </button>
+          </section>
+
+          <section class="command-stats" id="command-stats" aria-label="Mission status"></section>
+
+          <section class="tools-panel surface" aria-label="Compatible tools">
+            <p class="tools-eyebrow">YOUR AGENT SPEAKS THESE</p>
+            <div class="tool-chips" id="tool-chips"></div>
+          </section>
+
+          <section class="browse-section" aria-label="Browse skills">
+            <div class="browse-top">
+              <span id="skill-count" class="skill-count">0 skills</span>
+              <label class="search-box" for="search">
+                <input id="search" class="search-input" type="search" placeholder="Search by task — wallet, Compact…" autocomplete="off" spellcheck="false" />
+                <kbd>⌘K</kbd>
+              </label>
+            </div>
+
+            <div id="category-pills" class="pill-row" role="group" aria-label="Category"></div>
+
+            <div class="filter-block">
+              <span class="filter-label">LEVEL</span>
+              <div id="level-pills" class="pill-row" role="group" aria-label="Level"></div>
+            </div>
+
+            <div class="filter-row">
+              <div class="filter-controls">
+                <span class="select-wrap" id="pack-select-wrap">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"></path><path d="m3 12 9 4.5 9-4.5"></path><path d="m3 16.5 9 4.5 9-4.5"></path>
+                  </svg>
+                  <select id="filter-pack" class="select-pill" aria-label="Pack to add skills to"></select>
+                </span>
+
+                <span class="select-wrap">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                  </svg>
+                  <select id="filter-track" class="select-pill" aria-label="Track">
+                    <option value="all">Any track</option>
+                    <option value="build">Build</option>
+                    <option value="protocol">Protocol</option>
+                  </select>
+                </span>
+
+                <span class="select-wrap">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.760"></path>
+                  </svg>
+                  <select id="filter-tool" class="select-pill" aria-label="Tool">
+                    <option value="all">Any tool</option>
+                  </select>
+                </span>
+
+                <button id="filter-template" class="pill pill-toggle" type="button" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect>
+                  </svg>
+                  Has template
+                </button>
+              </div>
+
+              <span class="select-wrap select-wrap-sort">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path>
+                </svg>
+                <select id="filter-sort" class="select-pill" aria-label="Sort skills">
+                  <option value="recommended">Recommended</option>
+                  <option value="updated">Recently updated</option>
+                  <option value="name">Name (A–Z)</option>
+                  <option value="level">Level (beginner first)</option>
+                </select>
+              </span>
+            </div>
+
+            <div id="tag-cloud" class="tag-cloud" role="group" aria-label="Tags"></div>
+            <div id="active-filters" class="active-filters" hidden></div>
+
+            <section id="journey-section" class="journey-section">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">STARTER MISSIONS</p>
+                  <p class="section-sub">Curated flight plans — add a whole mission to your active pack and watch it light up.</p>
+                </div>
+                <button id="btn-all-paths" class="text-link strong" type="button">All missions</button>
+              </div>
+              <div id="journey-grid" class="journey-grid"></div>
+            </section>
+
+            <section class="skills-section" aria-label="Skills">
+              <div class="skills-grid" id="skills-grid"></div>
+              <div id="skills-empty" class="empty-state surface" hidden></div>
+            </section>
+          </section>
+        </div>
+
+        <div id="skill-detail" class="page detail-page" hidden></div>
+      </section>
+
+      <!-- ── PACKS ────────────────────────────────────────────────────── -->
+      <section id="view-packs" class="view">
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">PACKS → BOXES</p>
+              <h1 class="page-title">Packs</h1>
+              <p class="page-sub">A pack is a bundle of skills for one job. Move a pack into Box to create the Box in Vault automatically, then grant that Box to the companion you want in Vault → Agent Access.</p>
+            </div>
+            <button id="btn-new-pack" class="btn btn-primary" type="button">+ Create Pack</button>
+          </div>
+          <div class="board">
+            <aside class="side-col">
+              <p class="eyebrow">YOUR PACKS</p>
+              <ul id="pack-list" class="pack-list"></ul>
+            </aside>
+            <section id="pack-detail" class="surface pack-detail empty">No pack selected yet.</section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── COMPANIONS ───────────────────────────────────────────────── -->
+      <section id="view-companions" class="view">
+        <div class="page">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">COMPANIONS</p>
+              <h1 class="page-title">Your companions</h1>
+              <p class="page-sub">Your Mosaic companions, read straight from the host. Delegation happens on the Box itself: open Mosaic → Vault, then grant the Box under Agent Access.</p>
+            </div>
+          </div>
+          <div id="companions" class="companions"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+      <span id="status">Starting…</span>
+      <span id="source-meta" class="status-meta"></span>
+    </footer>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <div id="modal" class="modal-backdrop" hidden>
+      <div class="modal surface" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="modal-close" class="icon-btn modal-close" type="button" aria-label="Close">×</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

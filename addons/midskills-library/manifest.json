@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "id": "midskills-library",
+  "version": "0.1.0",
+  "minAppVersion": "0.1.13",
+  "name": "Midskills Library",
+  "description": "Browse Midskills, build skill packs, and create Vault Boxes for Mosaic companions.",
+  "author": "HPEC",
+  "ipcNamespace": "midskills",
+  "mountPoint": "tab",
+  "tab": {
+    "label": "Midskills",
+    "icon": "Store",
+    "order": 130
+  },
+  "renderer": {
+    "entry": "renderer/index.html"
+  },
+  "permissions": [
+    "agents:read",
+    "mcp:read",
+    "mcp:call",
+    "vault:write"
+  ],
+  "updates": {
+    "checkMode": "manual"
+  }
+}
