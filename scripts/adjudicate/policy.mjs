@@ -27,6 +27,10 @@ export const PERMISSION_VOCABULARY = [
   "buckets:publish",
   "media:camera",
   "media:microphone",
+  "folders:read",
+  // Create-only Vault Box creation and opening a Box's Agent Access tab.
+  // Mirrors host PR #176 (createBox / openBox); vault:read stays reserved.
+  "vault:write",
 ];
 
 /** Named so the strings are stable, but REJECTED at install in v1. Declaring
@@ -35,7 +39,6 @@ export const RESERVED_PERMISSIONS = [
   "wallet:sign",
   "agents:delete",
   "vault:read",
-  "vault:write",
   "notifications",
 ];
 
